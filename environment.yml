@@ -1,0 +1,15 @@
+name: ss_upper_limit
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - mmseqs2
+  - dssp
+  - pip:
+      - colabfold[alphafold]
+      - openpyxl>=3.1,<4
+      - python-docx>=1.1,<2
+      - -e .[dev]

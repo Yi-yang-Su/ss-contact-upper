@@ -1,0 +1,2 @@
+requested_domains	mapped_domains	mapping_exclusions	unique_uniprot	downloaded_files	download_errors	loaded_domain_representations	pair_metric_rows	analysis_exclusions	bootstrap_rows	afdb_versions	ts02_section	ts02_source_path	ts02_source_sha256	ts02_source_data_row
+398	338	60	308	924	0	735	3408	61	200	1,6	legacy_index	./research/docs/manuscripts/submission/tables/table_7_afdb_archive_and_analysis_audit.tsv	5d330e7029fad3142eb55cc6aa24cab691819bc308d1d8d38b8e047008fa32f9	1

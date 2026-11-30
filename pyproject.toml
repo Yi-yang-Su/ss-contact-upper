@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ss-upper-limit"
+version = "0.1.0"
+description = "Strictly time-split AF2 secondary-structure upper-bound benchmarking pipeline."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "biopython>=1.84",
+  "matplotlib>=3.9",
+  "numpy>=2.1",
+  "pandas>=2.2",
+  "requests>=2.32",
+  "seaborn>=0.13",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+]
+
+[project.scripts]
+ssul = "ss_upper_limit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ss_upper_limit"]
+

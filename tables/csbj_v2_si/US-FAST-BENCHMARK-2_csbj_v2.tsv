@@ -1,0 +1,17 @@
+metric	factor	records	finite_differences	changed	maximum_absolute_difference	ts02_section	ts02_source_path	ts02_source_sha256	ts02_source_data_row
+exact	gap_only	10836	9603	0	0.0	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	1
+exact	confidence_only	10836	9603	6084	0.743421052631579	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	2
+exact	prediction_modeled_only	10836	10836	0	0.0	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	3
+q_inf	gap_only	10836	9088	0	0.0	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	4
+q_inf	confidence_only	10836	9088	5570	0.9415915083204446	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	5
+q_inf	prediction_modeled_only	10836	10830	0	0.0	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	6
+q_seg	gap_only	10836	9603	0	0.0	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	7
+q_seg	confidence_only	10836	9603	6088	0.7582236842105263	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	8
+q_seg	prediction_modeled_only	10836	10836	0	0.0	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	9
+sov	gap_only	10836	9603	0	0.0	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	10
+sov	confidence_only	10836	9603	6045	0.7714705882352941	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	11
+sov	prediction_modeled_only	10836	10836	0	0.0	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	12
+fuzzy	gap_only	10836	9603	0	0.0	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	13
+fuzzy	confidence_only	10836	9603	5806	0.8947368421052632	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	14
+fuzzy	prediction_modeled_only	10836	10836	0	0.0	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	15
+SOV_formula	sov99_minus_custom_samepool	10836	10836	6311	0.4546152771959223	legacy_index	./research/docs/manuscripts/submission/supplementary/data/fast_u1_factor_changes.tsv	3ca6c1bc06937706062d725df20f6518fd8582f697352dc8d2f426129e9f2e31	16

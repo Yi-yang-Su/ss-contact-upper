@@ -1,0 +1,37 @@
+{
+  "status": "PASS_CPU_AND_EXPORT_CHECKS",
+  "python": "Python 3.13.9",
+  "tests": "38 passed, 5 skipped, 2 warnings in 4.46s",
+  "index_rows": 3269,
+  "index_byte_identical": true,
+  "source_and_public_hashes_verified": 298,
+  "table_numeric_cells_unchanged": 743857,
+  "table_text_cells_sanitized": 108275,
+  "privacy_counts": {
+    "required_pattern_1": 0,
+    "required_pattern_2": 0,
+    "required_pattern_3": 0,
+    "server_absolute_path": 0,
+    "windows_absolute_path": 0,
+    "email": 0,
+    "credential_pattern": 0,
+    "private_ip": 0
+  },
+  "python_syntax": "PASS",
+  "bash_syntax": "PASS",
+  "cli_checks": [
+    "labels_cli",
+    "af2_single_dryrun",
+    "af2_msa_dryrun",
+    "esmfold_dryrun",
+    "boltz_dryrun",
+    "af3_single_dryrun",
+    "af3_msa_dryrun",
+    "msa_dryrun",
+    "ssul_help",
+    "paired_bootstrap"
+  ],
+  "gpu_inference_executed": false,
+  "full_data_replay_executed": false,
+  "zenodo_deposit": "pending"
+}

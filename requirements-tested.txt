@@ -1,0 +1,14 @@
+# CPU direct dependencies used for release verification; model environments separate.
+biopython==1.88
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.1
+requests==2.32.5
+seaborn==0.13.2
+scipy==1.18.1
+scikit-learn==1.9.1
+Pillow==13.0.0
+PyMuPDF==2.2
+pytest==9.2.0
+PyYAML==6.0.3
+openpyxl==3.1.5

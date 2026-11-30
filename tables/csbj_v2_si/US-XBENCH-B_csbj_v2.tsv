@@ -1,0 +1,2 @@
+status	expected_source_path	note
+pending_replacement	./research/postprocessed_20261127/ts115_uniform_local_msa_r4_v1/T5c_ts115_uniform_local_r4_comparison.tsv	待替换；TS115 Part B 尚未交接。历史对照位于 S9，原池化端点位于 US-XBENCH-B-LEGACY。

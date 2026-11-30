@@ -1,0 +1,60 @@
+ColabFold 1.6.1 installed search.py SHA256: 9ab4f4cc54ad3cc67140d3ad62ad22f8c0582279551d31cc7f4e5fb33822731f
+Selected protocol lines (not an implementation copy):
+22: "align":        4,
+24: "expandaln":    5,
+25: "filterresult": 4,
+30: "result2msa":   4,
+59: filter: bool = True,
+61: align_eval: int = 10,
+63: qsc: float = -20.0,
+64: max_accept: int = 1000000,
+79: if filter:
+82: align_eval = 10
+83: qsc = 0.8
+84: max_accept = 100000
+127: filter_param = ["--filter-msa", str(1 if filter else 0), "--filter-min-enable", "1000", "--diff", str(diff), "--qid", "0.0,0.2,0.4,0.6,0.8,1.0", "--qsc", "0", "--max-seq-id", "0.95",]
+134: run_mmseqs(mmseqs, ["expandaln", base.joinpath("qdb"), dbbase.joinpath(f"{uniref_db}{dbSuffix1}"), base.joinpath("res"), dbbase.joinpath(f"{uniref_db}{dbSuffix2}"), base.joinpath("res_exp"), "--db-load-mode", str(db_load_mode), "--threads", str(threads)] + expand_param)
+135: run_mmseqs(mmseqs, ["align", base.joinpath("prof_res"), dbbase.joinpath(f"{uniref_db}{dbSuffix1}"), base.joinpath("res_exp"), base.joinpath("res_exp_realign"), "--db-load-mode", str(db_load_mode), "-e", str(align_eval), "--max-accept", str(max_accept), "--threads", str(threads), "--alt-ali", "10", "-a"])
+136: run_mmseqs(mmseqs, ["filterresult", base.joinpath("qdb"), dbbase.joinpath(f"{uniref_db}{dbSuffix1}"),
+137: base.joinpath("res_exp_realign"), base.joinpath("res_exp_realign_filter"), "--db-load-mode",
+138: str(db_load_mode), "--qid", "0", "--qsc", str(qsc), "--diff", "0", "--threads",
+140: run_mmseqs(mmseqs, ["result2msa", base.joinpath("qdb"), dbbase.joinpath(f"{uniref_db}{dbSuffix1}"),
+141: base.joinpath("res_exp_realign_filter"), base.joinpath("uniref.a3m"), "--msa-format-mode",
+143: run_mmseqs(mmseqs, ["rmdb", base.joinpath("res_exp_realign_filter")])
+144: run_mmseqs(mmseqs, ["rmdb", base.joinpath("res_exp_realign")])
+153: run_mmseqs(mmseqs, ["expandaln", base.joinpath("prof_res"), dbbase.joinpath(f"{metagenomic_db}{dbSuffix1}"), base.joinpath("res_env"),
+156: run_mmseqs(mmseqs, ["align", base.joinpath("tmp3/latest/profile_1"), dbbase.joinpath(f"{metagenomic_db}{dbSuffix1}"),
+157: base.joinpath("res_env_exp"), base.joinpath("res_env_exp_realign"), "--db-load-mode",
+158: str(db_load_mode), "-e", str(align_eval), "--max-accept", str(max_accept), "--threads",
+160: run_mmseqs(mmseqs, ["filterresult", base.joinpath("qdb"), dbbase.joinpath(f"{metagenomic_db}{dbSuffix1}"),
+161: base.joinpath("res_env_exp_realign"), base.joinpath("res_env_exp_realign_filter"),
+162: "--db-load-mode", str(db_load_mode), "--qid", "0", "--qsc", str(qsc), "--diff", "0",
+164: run_mmseqs(mmseqs, ["result2msa", base.joinpath("qdb"), dbbase.joinpath(f"{metagenomic_db}{dbSuffix1}"),
+165: base.joinpath("res_env_exp_realign_filter"),
+168: run_mmseqs(mmseqs, ["rmdb", base.joinpath("res_env_exp_realign_filter")])
+169: run_mmseqs(mmseqs, ["rmdb", base.joinpath("res_env_exp_realign")])
+219: filter: bool = False,
+267: filter_param = ["--filter-msa", str(1 if filter else 0), "--filter-min-enable", "1000", "--diff", "3000", "--qid", "0.2,0.4,0.6,0.8,1.0", "--qsc", "0", "--max-seq-id", "0.95",]
+271: run_mmseqs(mmseqs, ["expandaln", base.joinpath("qdb"), dbbase.joinpath(f"{db}{dbSuffix1}"), base.joinpath("res"), dbbase.joinpath(f"{db}{dbSuffix2}"), base.joinpath("res_exp"), "--db-load-mode", str(db_load_mode), "--threads", str(threads),] + expand_param,)
+272: run_mmseqs(mmseqs, ["align", base.joinpath("prof_res"), dbbase.joinpath(f"{db}{dbSuffix1}"), base.joinpath("res_exp"), base.joinpath("res_exp_realign"), "--db-load-mode", str(db_load_mode), "--alignment-mode", "1", "-e", "0.001", "--max-accept", "1000000", "--threads", str(threads),],)
+273: run_mmseqs(mmseqs, ["pairaln", base.joinpath("qdb"), dbbase.joinpath(f"{db}"), base.joinpath("res_exp_realign"), base.joinpath("res_exp_realign_pair"), "--db-load-mode", str(db_load_mode), "--pairing-mode", str(pairing_strategy), "--pairing-dummy-mode", "0", "--threads", str(threads), ],)
+274: run_mmseqs(mmseqs, ["align", base.joinpath("prof_res"), dbbase.joinpath(f"{db}{dbSuffix1}"), base.joinpath("res_exp_realign_pair"), base.joinpath("res_exp_realign_pair_bt"), "--db-load-mode", str(db_load_mode), "-e", "inf", "-a", "--threads", str(threads), ],)
+275: run_mmseqs(mmseqs, ["pairaln", base.joinpath("qdb"), dbbase.joinpath(f"{db}"), base.joinpath("res_exp_realign_pair_bt"), base.joinpath("res_final"), "--db-load-mode", str(db_load_mode), "--pairing-mode", str(pairing_strategy), "--pairing-dummy-mode", "1", "--threads", str(threads),],)
+276: run_mmseqs(mmseqs, ["result2msa", base.joinpath("qdb"), dbbase.joinpath(f"{db}{dbSuffix1}"), base.joinpath("res_final"), base.joinpath("pair.a3m"), "--db-load-mode", str(db_load_mode),  "--msa-format-mode", "5", "--threads", str(threads),] + filter_param,)
+282: run_mmseqs(mmseqs, ["rmdb", base.joinpath("res_exp_realign")])
+283: run_mmseqs(mmseqs, ["rmdb", base.joinpath("res_exp_realign_pair")])
+284: run_mmseqs(mmseqs, ["rmdb", base.joinpath("res_exp_realign_pair_bt")])
+349: help="Filter the MSA by pre-defined align_eval, qsc, max_accept; 2: also filter paired MSA",
+363: help="e-val threshold for 'expandaln'.",
+366: "--align-eval", type=int, default=10, help="e-val threshold for 'align'."
+372: help="filterresult - Keep at least this many seqs in each MSA block.",
+375: "--qsc",
+378: help="filterresult - reduce diversity of output MSAs using min score thresh.",
+381: "--max-accept",
+384: help="align - Maximum accepted alignments before alignment calculation for a query is stopped.",
+490: filter=args.filter > 0,
+492: align_eval=args.align_eval,
+494: qsc=args.qsc,
+495: max_accept=args.max_accept,
+517: filter=args.filter == 2,
+535: filter=args.filter == 2,

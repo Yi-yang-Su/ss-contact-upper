@@ -1,0 +1,118 @@
+workspace	workspace_label	model	scheme	metric	estimate	n_targets	source
+main_run	Parent collection	AF2 single	q3	exact	0.6365201225921456	1053	supplementary/data/round1_standard_workspace_estimates.tsv
+main_run	Parent collection	AF2 single	q8	exact	0.47813767042359556	1053	supplementary/data/round1_standard_workspace_estimates.tsv
+main_run	Parent collection	AF2 single	q3	sov99_standard	0.632194164254549	1053	supplementary/data/round1_standard_workspace_estimates.tsv
+main_run	Parent collection	AF2 MSA	q3	exact	0.9558546038949924	1053	supplementary/data/round1_standard_workspace_estimates.tsv
+main_run	Parent collection	AF2 MSA	q8	exact	0.8939966851437084	1053	supplementary/data/round1_standard_workspace_estimates.tsv
+main_run	Parent collection	AF2 MSA	q3	sov99_standard	0.9611994069111435	1053	supplementary/data/round1_standard_workspace_estimates.tsv
+main_run	Parent collection	ESMFold	q3	exact	0.9347880707749731	1048	supplementary/data/round1_standard_workspace_estimates.tsv
+main_run	Parent collection	ESMFold	q8	exact	0.8629223294811237	1048	supplementary/data/round1_standard_workspace_estimates.tsv
+main_run	Parent collection	ESMFold	q3	sov99_standard	0.9401964840773858	1048	supplementary/data/round1_standard_workspace_estimates.tsv
+ready_run	Ready-run collection	AF2 single	q3	exact	0.6351839892879664	1047	supplementary/data/round1_standard_workspace_estimates.tsv
+ready_run	Ready-run collection	AF2 single	q8	exact	0.476341767222801	1047	supplementary/data/round1_standard_workspace_estimates.tsv
+ready_run	Ready-run collection	AF2 single	q3	sov99_standard	0.6307721062043321	1047	supplementary/data/round1_standard_workspace_estimates.tsv
+ready_run	Ready-run collection	AF2 MSA	q3	exact	0.956097864126156	1047	supplementary/data/round1_standard_workspace_estimates.tsv
+ready_run	Ready-run collection	AF2 MSA	q8	exact	0.8942152579262654	1047	supplementary/data/round1_standard_workspace_estimates.tsv
+ready_run	Ready-run collection	AF2 MSA	q3	sov99_standard	0.9613179802253965	1047	supplementary/data/round1_standard_workspace_estimates.tsv
+ready_run	Ready-run collection	ESMFold	q3	exact	0.9358903497350091	1042	supplementary/data/round1_standard_workspace_estimates.tsv
+ready_run	Ready-run collection	ESMFold	q8	exact	0.8642503400712982	1042	supplementary/data/round1_standard_workspace_estimates.tsv
+ready_run	Ready-run collection	ESMFold	q3	sov99_standard	0.9412950685047218	1042	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_run	CASP13 public	AF2 single	q3	exact	0.7212424456480707	20	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_run	CASP13 public	AF2 single	q8	exact	0.576366407628153	20	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_run	CASP13 public	AF2 single	q3	sov99_standard	0.607359994395974	20	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_run	CASP13 public	AF2 MSA	q3	exact	0.9432398935137624	20	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_run	CASP13 public	AF2 MSA	q8	exact	0.8907411412898947	20	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_run	CASP13 public	AF2 MSA	q3	sov99_standard	0.9370854461158995	20	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_run	CASP13 public	ESMFold	q3	exact	0.9306295604470847	20	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_run	CASP13 public	ESMFold	q8	exact	0.8677113449792229	20	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_run	CASP13 public	ESMFold	q3	sov99_standard	0.9104939942531296	20	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_full_run	CASP13 invitee	AF2 single	q3	exact	0.6788581903142525	83	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_full_run	CASP13 invitee	AF2 single	q8	exact	0.5231882754629984	83	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_full_run	CASP13 invitee	AF2 single	q3	sov99_standard	0.5595006464550376	83	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_full_run	CASP13 invitee	AF2 MSA	q3	exact	0.9257741826212221	83	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_full_run	CASP13 invitee	AF2 MSA	q8	exact	0.8668724342735663	83	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_full_run	CASP13 invitee	AF2 MSA	q3	sov99_standard	0.9026801007675304	83	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_full_run	CASP13 invitee	ESMFold	q3	exact	0.8898882011095658	82	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_full_run	CASP13 invitee	ESMFold	q8	exact	0.8146486907182775	82	supplementary/data/round1_standard_workspace_estimates.tsv
+casp13_full_run	CASP13 invitee	ESMFold	q3	sov99_standard	0.8578945678121006	82	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_run	CASP14 public	AF2 single	q3	exact	0.6937881392483446	34	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_run	CASP14 public	AF2 single	q8	exact	0.5365389347662577	34	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_run	CASP14 public	AF2 single	q3	sov99_standard	0.5753136890309218	34	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_run	CASP14 public	AF2 MSA	q3	exact	0.900948637923787	34	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_run	CASP14 public	AF2 MSA	q8	exact	0.8131101448312845	34	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_run	CASP14 public	AF2 MSA	q3	sov99_standard	0.8498406415043668	34	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_run	CASP14 public	ESMFold	q3	exact	0.8251139801071776	33	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_run	CASP14 public	ESMFold	q8	exact	0.7243178202601712	33	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_run	CASP14 public	ESMFold	q3	sov99_standard	0.7567435407013166	33	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_full_run	CASP14 invitee	AF2 single	q3	exact	0.6974195516632669	71	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_full_run	CASP14 invitee	AF2 single	q8	exact	0.5431181006205541	71	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_full_run	CASP14 invitee	AF2 single	q3	sov99_standard	0.5745613992071379	71	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_full_run	CASP14 invitee	AF2 MSA	q3	exact	0.9086021742451166	71	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_full_run	CASP14 invitee	AF2 MSA	q8	exact	0.8311689317442174	71	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_full_run	CASP14 invitee	AF2 MSA	q3	sov99_standard	0.8625186457682862	71	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_full_run	CASP14 invitee	ESMFold	q3	exact	0.8537919563593235	70	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_full_run	CASP14 invitee	ESMFold	q8	exact	0.7614230409239671	70	supplementary/data/round1_standard_workspace_estimates.tsv
+casp14_full_run	CASP14 invitee	ESMFold	q3	sov99_standard	0.7940716631473056	70	supplementary/data/round1_standard_workspace_estimates.tsv
+casp15_run	CASP15 TS domains	AF2 single	q3	exact	0.7185220685608258	45	supplementary/data/round1_standard_workspace_estimates.tsv
+casp15_run	CASP15 TS domains	AF2 single	q8	exact	0.5707695865311825	45	supplementary/data/round1_standard_workspace_estimates.tsv
+casp15_run	CASP15 TS domains	AF2 single	q3	sov99_standard	0.5933359707098051	45	supplementary/data/round1_standard_workspace_estimates.tsv
+casp15_run	CASP15 TS domains	AF2 MSA	q3	exact	0.9273826653546677	45	supplementary/data/round1_standard_workspace_estimates.tsv
+casp15_run	CASP15 TS domains	AF2 MSA	q8	exact	0.8607068956389383	45	supplementary/data/round1_standard_workspace_estimates.tsv
+casp15_run	CASP15 TS domains	AF2 MSA	q3	sov99_standard	0.8805843721369205	45	supplementary/data/round1_standard_workspace_estimates.tsv
+casp15_run	CASP15 TS domains	ESMFold	q3	exact	0.8934387470760312	45	supplementary/data/round1_standard_workspace_estimates.tsv
+casp15_run	CASP15 TS domains	ESMFold	q8	exact	0.8077841032716133	45	supplementary/data/round1_standard_workspace_estimates.tsv
+casp15_run	CASP15 TS domains	ESMFold	q3	sov99_standard	0.8329800147866254	45	supplementary/data/round1_standard_workspace_estimates.tsv
+casp16_run	CASP16	AF2 single	q3	exact	0.6950103630939535	23	supplementary/data/round1_standard_workspace_estimates.tsv
+casp16_run	CASP16	AF2 single	q8	exact	0.5284688552145793	23	supplementary/data/round1_standard_workspace_estimates.tsv
+casp16_run	CASP16	AF2 single	q3	sov99_standard	0.5292791023579898	23	supplementary/data/round1_standard_workspace_estimates.tsv
+casp16_run	CASP16	AF2 MSA	q3	exact	0.9268470507588533	23	supplementary/data/round1_standard_workspace_estimates.tsv
+casp16_run	CASP16	AF2 MSA	q8	exact	0.8605526359267964	23	supplementary/data/round1_standard_workspace_estimates.tsv
+casp16_run	CASP16	AF2 MSA	q3	sov99_standard	0.8787771415005099	23	supplementary/data/round1_standard_workspace_estimates.tsv
+casp16_run	CASP16	ESMFold	q3	exact	0.872037744596452	23	supplementary/data/round1_standard_workspace_estimates.tsv
+casp16_run	CASP16	ESMFold	q8	exact	0.7800089801348801	23	supplementary/data/round1_standard_workspace_estimates.tsv
+casp16_run	CASP16	ESMFold	q3	sov99_standard	0.8036664068476465	23	supplementary/data/round1_standard_workspace_estimates.tsv
+caths35_run	CATH S35	AF2 single	q3	exact	0.6864431121225744	31820	supplementary/data/round1_standard_workspace_estimates.tsv
+caths35_run	CATH S35	AF2 single	q8	exact	0.5445497986659749	31820	supplementary/data/round1_standard_workspace_estimates.tsv
+caths35_run	CATH S35	AF2 single	q3	sov99_standard	0.5961443787305454	31820	supplementary/data/round1_standard_workspace_estimates.tsv
+caths35_run	CATH S35	AF2 MSA	q3	exact	0.9391905656195632	31820	supplementary/data/round1_standard_workspace_estimates.tsv
+caths35_run	CATH S35	AF2 MSA	q8	exact	0.8902602022135909	31820	supplementary/data/round1_standard_workspace_estimates.tsv
+caths35_run	CATH S35	AF2 MSA	q3	sov99_standard	0.9256807109071933	31820	supplementary/data/round1_standard_workspace_estimates.tsv
+caths35_run	CATH S35	ESMFold	q3	exact	0.9090324205042496	31820	supplementary/data/round1_standard_workspace_estimates.tsv
+caths35_run	CATH S35	ESMFold	q8	exact	0.8466382976963186	31820	supplementary/data/round1_standard_workspace_estimates.tsv
+caths35_run	CATH S35	ESMFold	q3	sov99_standard	0.8910036392294838	31820	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_run	CB513	AF2 single	q3	exact	0.6836185874908294	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_run	CB513	AF2 single	q8	exact	0.5176765230666895	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_run	CB513	AF2 single	q3	sov99_standard	0.5663976863042164	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_run	CB513	AF2 MSA	q3	exact	0.9383766841788181	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_run	CB513	AF2 MSA	q8	exact	0.8834442362276062	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_run	CB513	AF2 MSA	q3	sov99_standard	0.9103405841266303	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_run	CB513	ESMFold	q3	exact	0.9156364585065694	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_run	CB513	ESMFold	q8	exact	0.8502273524105086	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_run	CB513	ESMFold	q3	sov99_standard	0.883172388641432	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_unique_run	CB513 unique	AF2 single	q3	exact	0.6836185874908294	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_unique_run	CB513 unique	AF2 single	q8	exact	0.5176765230666895	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_unique_run	CB513 unique	AF2 single	q3	sov99_standard	0.5663976863042164	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_unique_run	CB513 unique	AF2 MSA	q3	exact	0.9384470046479184	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_unique_run	CB513 unique	AF2 MSA	q8	exact	0.883870118603192	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_unique_run	CB513 unique	AF2 MSA	q3	sov99_standard	0.9101393767119056	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_unique_run	CB513 unique	ESMFold	q3	exact	0.9156364585065694	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_unique_run	CB513 unique	ESMFold	q8	exact	0.8502273524105086	399	supplementary/data/round1_standard_workspace_estimates.tsv
+cb513_unique_run	CB513 unique	ESMFold	q3	sov99_standard	0.883172388641432	399	supplementary/data/round1_standard_workspace_estimates.tsv
+pdb_timesplit_nr25_run	PDB time split NR25	AF2 single	q3	exact	0.6658952324492903	163	supplementary/data/round1_standard_workspace_estimates.tsv
+pdb_timesplit_nr25_run	PDB time split NR25	AF2 single	q8	exact	0.503829176645254	163	supplementary/data/round1_standard_workspace_estimates.tsv
+pdb_timesplit_nr25_run	PDB time split NR25	AF2 single	q3	sov99_standard	0.5487109272895424	163	supplementary/data/round1_standard_workspace_estimates.tsv
+pdb_timesplit_nr25_run	PDB time split NR25	AF2 MSA	q3	exact	0.952617487048762	163	supplementary/data/round1_standard_workspace_estimates.tsv
+pdb_timesplit_nr25_run	PDB time split NR25	AF2 MSA	q8	exact	0.9111136676265357	163	supplementary/data/round1_standard_workspace_estimates.tsv
+pdb_timesplit_nr25_run	PDB time split NR25	AF2 MSA	q3	sov99_standard	0.9407043740571559	163	supplementary/data/round1_standard_workspace_estimates.tsv
+pdb_timesplit_nr25_run	PDB time split NR25	ESMFold	q3	exact	0.9257388883625852	163	supplementary/data/round1_standard_workspace_estimates.tsv
+pdb_timesplit_nr25_run	PDB time split NR25	ESMFold	q8	exact	0.871802990027348	163	supplementary/data/round1_standard_workspace_estimates.tsv
+pdb_timesplit_nr25_run	PDB time split NR25	ESMFold	q3	sov99_standard	0.9052113140233152	163	supplementary/data/round1_standard_workspace_estimates.tsv
+ts115_run	TS115	AF2 single	q3	exact	0.7233757011829871	82	supplementary/data/round1_standard_workspace_estimates.tsv
+ts115_run	TS115	AF2 single	q8	exact	0.579825781703516	82	supplementary/data/round1_standard_workspace_estimates.tsv
+ts115_run	TS115	AF2 single	q3	sov99_standard	0.6339678570929517	82	supplementary/data/round1_standard_workspace_estimates.tsv
+ts115_run	TS115	AF2 MSA	q3	exact	0.9093797163392056	82	supplementary/data/round1_standard_workspace_estimates.tsv
+ts115_run	TS115	AF2 MSA	q8	exact	0.8491730223464236	82	supplementary/data/round1_standard_workspace_estimates.tsv
+ts115_run	TS115	AF2 MSA	q3	sov99_standard	0.8772063196627288	82	supplementary/data/round1_standard_workspace_estimates.tsv
+ts115_run	TS115	ESMFold	q3	exact	0.8963889909560587	82	supplementary/data/round1_standard_workspace_estimates.tsv
+ts115_run	TS115	ESMFold	q8	exact	0.829351867145855	82	supplementary/data/round1_standard_workspace_estimates.tsv
+ts115_run	TS115	ESMFold	q3	sov99_standard	0.8404649529758832	82	supplementary/data/round1_standard_workspace_estimates.tsv

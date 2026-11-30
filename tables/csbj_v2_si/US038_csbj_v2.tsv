@@ -1,0 +1,6 @@
+afdb_version	provider_model_created_date_utc	manifest_rows	target_role_rows	homolog_role_rows	ts02_section	ts02_source_path	ts02_source_sha256	ts02_source_data_row
+1	2025-07-03T00:00:00Z	6	3	3	legacy_index	./research/docs/manuscripts/submission/tables/afdb_model_metadata_date_audit.tsv	677eadb677a7a8ad9d3a6dd10eadcf221ac26e4f8b86bcefe306d9e577dbfd64	1
+1	2026-09-03T18:05:18Z	1	1	0	legacy_index	./research/docs/manuscripts/submission/tables/afdb_model_metadata_date_audit.tsv	677eadb677a7a8ad9d3a6dd10eadcf221ac26e4f8b86bcefe306d9e577dbfd64	2
+6	2022-06-01T00:00:00Z	92	47	45	legacy_index	./research/docs/manuscripts/submission/tables/afdb_model_metadata_date_audit.tsv	677eadb677a7a8ad9d3a6dd10eadcf221ac26e4f8b86bcefe306d9e577dbfd64	3
+6	2025-03-31T00:00:00Z	3	3	0	legacy_index	./research/docs/manuscripts/submission/tables/afdb_model_metadata_date_audit.tsv	677eadb677a7a8ad9d3a6dd10eadcf221ac26e4f8b86bcefe306d9e577dbfd64	4
+6	2025-08-01T00:00:00Z	236	112	124	legacy_index	./research/docs/manuscripts/submission/tables/afdb_model_metadata_date_audit.tsv	677eadb677a7a8ad9d3a6dd10eadcf221ac26e4f8b86bcefe306d9e577dbfd64	5

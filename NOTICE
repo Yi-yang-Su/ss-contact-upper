@@ -1,0 +1,27 @@
+Code authored for this project: MIT (see LICENSE).
+Original data, derived tables and data-index metadata: Creative Commons
+Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+Attribute Yi-yang Su / ss-contact-upper, cite the paper when available,
+link the licence, and indicate modifications. Third-party rights remain intact.
+
+Third-party resources (not bundled or relicensed):
+1. UniRef30 / Uniclust: clustered UniRef100/UniProt-derived sequences.
+   ColabFold distribution files are CC BY 4.0; attribute UniProt Consortium
+   and Mirdita et al., Uniclust, NAR 2017, doi:10.1093/nar/gkw1081.
+   https://colabfold.mmseqs.com/ (License and database information)
+   https://uniclust.mmseqs.com/ ; https://www.uniprot.org/help/license
+2. ColabFoldDB: distribution CC BY 4.0, attribute Mirdita et al.,
+   Nature Methods 2022, doi:10.1038/s41592-022-01488-1, and constituent
+   databases listed by the distributor. Underlying sources retain their terms.
+   https://colabfold.mmseqs.com/ ; https://github.com/sokrypton/ColabFold
+3. CATH v4.4: CC BY 4.0. Attribute the CATH team and Waman et al.,
+   CATH v4.4, NAR 2025, doi:10.1093/nar/gkae1087.
+   https://www.cathdb.info/ (licence in footer)
+
+AF2/ColabFold, AF3, Boltz-1, ESMFold, DSSP and structural alignment tools must
+be installed separately under their own licences. No third-party implementation,
+MSA database, raw MSA, model weight or coordinate archive is distributed here.
+In particular, AF3 model parameters are governed by their upstream access/use
+terms; the MIT licence here grants no rights to AF3 weights or their outputs.
