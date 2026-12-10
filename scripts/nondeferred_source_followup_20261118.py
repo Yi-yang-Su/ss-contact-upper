@@ -11,7 +11,7 @@ import time
 import urllib.request
 import zipfile
 
-ROOT = Path('./research')
+ROOT = Path('./external/project/ss_upper_limit')
 BASE = ROOT/'postprocessed_20261026/turn_subtype_recovery'
 OUT = BASE/'nondeferred_source_followup_20261118_v1'
 OUT.mkdir(exist_ok=False)
@@ -79,8 +79,8 @@ dump('historical_runner_search.json', dict(expected_sha256=target, matches=match
      limitation='Only enumerated readable source files checked; archives not expanded; missing run hashes remain unknown.'))
 
 urls = [
- 'http./external/workspace',
- 'http./external/workspace',
+ 'https://mdpi-res.com/d_attachment/biomolecules/biomolecules-11-01627/article_deploy/biomolecules-11-01627-s001.zip',
+ 'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8615938/supplementaryFiles',
 ]
 attempts = []
 for i, url in enumerate(urls):

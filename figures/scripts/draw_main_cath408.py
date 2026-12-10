@@ -711,133 +711,107 @@ def build_fig4() -> None:
 # =============================================================================
 # FIGURE 5 (USMAIN6_v2): All-Model Limits + B2 Homology Strata + 401 Period Int
 # =============================================================================
-def build_fig5() -> None:
-    vals: list[dict[str, object]] = []
-    r4 = {(r["model"], r["metric"]): (float(r["mean"])*100, float(r["low95"])*100, float(r["high95"])*100, int(r["n"]))
-          for r in read_tsv(P_DIR / "r4_means.tsv")}
-    tr = {(r["method"], r["metric"]): (float(r["mean"])*100, float(r["low95"])*100, float(r["high95"])*100, int(r["n"]))
-          for r in read_tsv(P_DIR / "limits_transfer_estimates.tsv") if r["subset"] == "all408"}
-    pc = read_tsv(E1 / "extension_primary_statistics_run_v1/primary_cells/primary_cells.tsv")
-    dom_m: dict[tuple[str, str, str], list[float]] = defaultdict(list)
-    for r in pc:
-        if r["comparison"] == "within_model" and r["status"] == "VALID" and r["model"] in ("alphafold3", "boltz1") and r["metric"] in ("q3_exact", "q8_exact"):
-            dom_m[(r["model"], r["metric"], r["h_domain"])].append(float(r["msa_score"]) * 100.0)
-    ext_abs = {}
-    for mod in ("alphafold3", "boltz1"):
-        for met in ("q3_exact", "q8_exact"):
-            arr = np.array([np.mean(vs) for (m, mt, h), vs in dom_m.items() if m == mod and mt == met])
-            ext_abs[(mod, met)] = (*bootstrap_ci(arr), len(arr))
+def build_fig5(output_dir=None) -> dict:
+    """Redraw panel D on the frozen TS11 canvas at the original placement scale."""
+    import hashlib
+    import runpy
+    from matplotlib.text import Text
+    from matplotlib.ticker import FixedLocator
 
-    panelA_rows = [
-        ("AF2 MSA (r4, 408 H)", r4[("msa_r4", "q3_exact")], r4[("msa_r4", "q8_exact")], BLUE),
-        ("AlphaFold 3 MSA (3-seed)", ext_abs[("alphafold3", "q3_exact")], ext_abs[("alphafold3", "q8_exact")], TEAL),
-        ("Boltz-1 MSA (3-seed)", ext_abs[("boltz1", "q3_exact")], ext_abs[("boltz1", "q8_exact")], PLUM),
-        ("Oracle transfer (US-align, 408)", tr[("Target-informed transfer", "q3_exact")], tr[("Target-informed transfer", "q8_exact")], "#0f766e"),
-        ("ESMFold (r4, 408 H)", r4[("esmfold_r4", "q3_exact")], r4[("esmfold_r4", "q8_exact")], AMBER),
-        ("Sequence transfer (NW, 362)", tr[("Sequence-selected transfer", "q3_exact")], tr[("Sequence-selected transfer", "q8_exact")], SLATE),
-        ("AF2 Single-seq (r4, 408 H)", r4[("single_r4", "q3_exact")], r4[("single_r4", "q8_exact")], RUST),
-    ]
+    frozen = ROOT / "review/codex_ts11/figures/Figure5.png"
+    if hashlib.sha256(frozen.read_bytes()).hexdigest() != "fa71add7453e0577e709f2aa5fc3077dc26739e1e475ef46be9317f6af628fd6":
+        raise ValueError("Figure 5 canvas differs from TS11")
+    source = runpy.run_path(str(ROOT / "review/codex_ts06/scripts/draw_main_cath408.py"))
+    draw = source["fig5"]
+    result = {}
 
-    b2 = read_tsv(E2 / "work/b2_current_r4_v2/b2_c1_stratified_values.tsv")
-    b2_lut = {(r["stratum"], r["arm"], r["endpoint"]): (float(r["value"])*100, float(r["lo95"])*100, float(r["hi95"])*100, int(r["roster_n"]), r["threshold_successes"])
-              for r in b2 if "+paired" not in r["arm"]}
-    strata = [
-        ("no_qualified_hit", "No hit\n(n=60)"),
-        ("identity_lt30", "<30%\n(n=16)"),
-        ("identity_30_to_50", "30–50%\n(n=104)"),
-        ("identity_gt50", ">50%\n(n=228)"),
-    ]
+    def finish(stem, canvas):
+        with Image.open(frozen) as original:
+            image = original.convert("RGB")
+        dpi = 180
+        canvas.set_size_inches(image.width / dpi, image.height / dpi)
+        canvas.set_dpi(dpi)
+        for annotation in list(canvas.texts):
+            annotation.remove()
+        ax, matrix = canvas.axes[-2:]
+        for other in canvas.axes[:-2]:
+            other.set_visible(False)
+        ax.set_title("", loc="left")
+        ax.text(-.08, 1.015, "D", transform=ax.transAxes, weight="bold",
+                size=9, va="bottom")
+        limits = ax.get_xlim()
+        ticks = [-.015, 0, .015, .030]
+        assert limits[0] < ticks[0] < ticks[-1] < limits[1]
+        ax.xaxis.set_major_locator(FixedLocator(ticks))
+        ax.set_xticks(ticks, ["−0.015", "0", "0.015", "0.030"])
+        assert ax.get_xlim() == limits
+        matrix.tables[0].remove()
+        rows = [r for r in draw.__globals__["VALUES"] if r["panel"] == "C_four_cell_time_matrix"]
+        by_key = {(r["metric"], r["outcome"]): float(r["estimate"]) for r in rows}
+        table_data = [
+            ["MSA gain", "Early", "Late"],
+            ["Q3 exact (pp)"] + [f"{100 * by_key['q3_exact', k]:.2f}" for k in ("pre_gain", "post_gain")],
+            ["Contact MCC"] + [f"{by_key['contact_mcc', k]:.3f}" for k in ("pre_gain", "post_gain")],
+        ]
+        matrix.set_position([.615, .045, .363, .110])
+        table = matrix.table(cellText=table_data, colWidths=[.49, .255, .255],
+                             cellLoc="center", bbox=[0, 0, 1, 1])
+        table.auto_set_font_size(False)
+        table.set_fontsize(7.5)
+        for txt in ax.findobj(Text):
+            txt.set_fontsize(max(7.5, txt.get_fontsize()))
+        canvas.canvas.draw()
+        renderer = canvas.canvas.get_renderer()
+        px_to_pt = 72 / dpi
+        table_box = table.get_window_extent(renderer)
+        tick_boxes = [t.get_window_extent(renderer) for t in ax.get_xticklabels()]
+        gap = (min(b.y0 for b in tick_boxes) - table_box.y1) * px_to_pt
+        assert gap > 0 and all(a.x1 < b.x0 for a, b in zip(tick_boxes, tick_boxes[1:]))
+        padding = []
+        for cell in table.get_celld().values():
+            box = cell.get_window_extent(renderer)
+            ink = cell.get_text().get_window_extent(renderer)
+            padding.extend([ink.x0-box.x0, box.x1-ink.x1, ink.y0-box.y0, box.y1-ink.y1])
+        assert min(padding) > 0
+        # The seam falls in the white gutter between the two lower panels.
+        crop = (round(254 / px_to_pt), round(188 / px_to_pt), image.width, image.height)
+        for box in [ax.get_tightbbox(renderer), table_box]:
+            assert crop[0] <= box.x0 < box.x1 <= crop[2]
+            assert crop[1] <= image.height-box.y1 < image.height-box.y0 <= crop[3]
+        raster = Image.fromarray(np.asarray(canvas.canvas.buffer_rgba())).convert("RGB")
+        image.paste(raster.crop(crop), crop[:2])
+        # Keep the reviewed vector artwork outside D. Remove the old D objects
+        # before inserting the vector rendering of the very same patch canvas.
+        raster_path = (output_dir or ROOT / "figures/current") / "Figure5.png"
+        image.save(raster_path, dpi=(dpi, dpi))
+        original_pdf = frozen.with_suffix(".pdf")
+        if hashlib.sha256(original_pdf.read_bytes()).hexdigest() != "fdacbae41a50e3a2a232ff10fec1e66eb727492c47b082f3750b54ac7fe3af1e":
+            raise ValueError("Figure 5 vector canvas differs from TS11")
+        patch_bytes = io.BytesIO()
+        canvas.savefig(patch_bytes, format="pdf", metadata={"CreationDate": None, "ModDate": None})
+        with pdf.open(original_pdf) as artwork, pdf.open(stream=patch_bytes.getvalue(), filetype="pdf") as patch:
+            page = artwork[0]
+            roi = pdf.Rect(254, 188, page.rect.width, page.rect.height)
+            page.add_redact_annot(roi, fill=False)
+            page.apply_redactions(images=0, graphics=1, text=0)
+            page.show_pdf_page(roi, patch, 0, clip=roi)
+            vector_bytes = artwork.tobytes(garbage=4, deflate=True, no_new_id=True)
+        vector_targets = [output_dir] if output_dir else [ROOT / "figures/current", ROOT / "figures/publication"]
+        for folder in vector_targets:
+            (folder / "Figure5.pdf").write_bytes(vector_bytes)
+        result.update(ticks=ticks, limits=list(limits), matrix=table_data,
+                      dpi=dpi, pixels=list(image.size), crop=list(crop),
+                      tick_table_gap_pt=gap, min_cell_padding_pt=min(padding)*px_to_pt,
+                      min_new_font_pt=min(t.get_fontsize() for a in (ax, matrix)
+                          for t in a.findobj(Text) if t.get_visible() and t.get_text()),
+                      source_rows=draw.__globals__["VALUES"])
+        plt.close(canvas)
 
-    per = read_tsv(P_DIR / "period_primary_interactions.tsv")
-    per_labels = {
-        "q3_exact": "Q3 exact (401)",
-        "q5_exact": "Q5 exact (401)",
-        "q8_exact": "Q8 exact (401)",
-        "contact_mcc": "All MCC (396)",
-        "long_contact_mcc": "Long MCC (383)",
-    }
-
-    fig = plt.figure(figsize=(7.05, 5.25))
-    gs = GridSpec(2, 2, figure=fig, height_ratios=[1.02, 0.98], width_ratios=[1.14, 0.94],
-                  left=0.225, right=0.98, top=0.93, bottom=0.095, wspace=0.40, hspace=0.42)
-
-    gsA = gs[0, :].subgridspec(1, 2, wspace=0.11)
-    axA1 = fig.add_subplot(gsA[0, 0])
-    axA2 = fig.add_subplot(gsA[0, 1])
-
-    axA1.axvspan(87.0, 92.0, color="#fde68a", alpha=0.45, zorder=0, label="Ho 2021 (87–92%)")
-    axA1.axvline(88.4, color=RUST, ls="--", lw=1.0, zorder=1, label="Rost 1994 (88.4%)")
-    axA1.axvline(92.0, color=AMBER, ls=":", lw=1.0, zorder=1)
-    axA2.axvspan(84.0, 87.0, color="#fde68a", alpha=0.45, zorder=0, label="Ho 2021 Q8 (84–87%)")
-
-    for i, (lbl, q3v, q8v, col) in enumerate(panelA_rows):
-        for ax, (m, lo, hi, n), met_name in [(axA1, q3v, "Q3"), (axA2, q8v, "Q8")]:
-            ax.plot([lo, hi], [i, i], color=col, lw=2.0, solid_capstyle="round")
-            ax.plot(m, i, "o", ms=4.6, color=col)
-            ax.text(hi + 0.55, i, f"{m:.1f}%", va="center", ha="left", fontsize=6.5, color=col, fontweight="bold" if i < 3 else "normal")
-            vals.append({"panel": "A_limits", "model": lbl, "metric": met_name, "n": n, "mean_pct": f"{m:.2f}", "lo95": f"{lo:.2f}", "hi95": f"{hi:.2f}"})
-
-    axA1.set_yticks(range(len(panelA_rows)), [x[0] for x in panelA_rows], fontsize=6.9)
-    axA1.invert_yaxis()
-    axA1.set_xlim(66, 100.5)
-    axA1.set_xlabel("Three-state accuracy Q3 (%)", fontsize=7.5)
-    axA1.grid(axis="x", alpha=0.2, lw=0.6)
-    # Place legend in completely empty upper-left whitespace!
-    axA1.legend(loc="upper left", frameon=True, facecolor="white", edgecolor=LGRAY, fontsize=6.2)
-    axA1.set_title("A   CATH408 models & transfer vs historical homolog limits (Rost 1994; Ho 2021)", loc="left", fontsize=8.2, fontweight="bold", pad=6)
-
-    axA2.set_yticks(range(len(panelA_rows)), [])
-    axA2.invert_yaxis()
-    axA2.set_xlim(51, 97.5)
-    axA2.set_xlabel("Eight-state accuracy Q8 (%)", fontsize=7.5)
-    axA2.grid(axis="x", alpha=0.2, lw=0.6)
-    axA2.legend(loc="upper left", frameon=True, facecolor="white", edgecolor=LGRAY, fontsize=6.2)
-
-    axB = fig.add_subplot(gs[1, 0])
-    axB.axhline(88.0, color=RUST, ls="--", lw=0.85, alpha=0.85, label="88%")
-    axB.axhline(92.0, color=AMBER, ls=":", lw=0.85, alpha=0.9, label="92%")
-    xs = np.arange(len(strata))
-    for i, (sk, slbl) in enumerate(strata):
-        s_q3 = b2_lut[(sk, "single_r4", "q3_exact")]
-        m_q3 = b2_lut[(sk, "msa_r4", "q3_exact")]
-        m_q8 = b2_lut[(sk, "msa_r4", "q8_exact")]
-        n_88 = b2_lut[(sk, "msa_r4", "q3_at_least_0.88")][4]
-        n_tot = m_q3[3]
-        axB.errorbar(i - 0.16, s_q3[0], yerr=[[s_q3[0]-s_q3[1]], [s_q3[2]-s_q3[0]]], fmt="o", mfc="white", mec=RUST, color=RUST, ms=4.5, lw=1.3, capsize=2.3, label="Single Q3" if i == 0 else None)
-        axB.errorbar(i, m_q3[0], yerr=[[m_q3[0]-m_q3[1]], [m_q3[2]-m_q3[0]]], fmt="o", color=BLUE, ms=4.9, lw=1.4, capsize=2.3, label="MSA Q3" if i == 0 else None)
-        axB.errorbar(i + 0.16, m_q8[0], yerr=[[m_q8[0]-m_q8[1]], [m_q8[2]-m_q8[0]]], fmt="s", color=TEAL, ms=4.3, lw=1.3, capsize=2.3, label="MSA Q8" if i == 0 else None)
-        axB.text(i, m_q3[2] + 1.1, f"{m_q3[0]:.1f}%\n({n_88}/{n_tot})", ha="center", va="bottom", fontsize=5.9, color=NAVY, fontweight="bold")
-        vals.append({"panel": "B_B2_strata", "stratum": sk, "n": n_tot,
-                     "single_q3": f"{s_q3[0]:.2f}", "msa_q3": f"{m_q3[0]:.2f}", "msa_q8": f"{m_q8[0]:.2f}", "n_ge_088": n_88})
-    axB.set_xticks(xs, [s[1] for s in strata], fontsize=6.9)
-    axB.set_ylabel("Accuracy (%, 95% CI)", fontsize=7.4)
-    axB.set_ylim(54, 107)
-    axB.grid(axis="y", alpha=0.2, lw=0.6)
-    axB.legend(loc="lower left", ncol=3, frameon=True, facecolor="white", edgecolor=LGRAY, fontsize=5.8, handletextpad=0.2, columnspacing=0.5)
-    axB.set_title("B   Pre-2018-04-30 PDB strata (AF2)", loc="left", fontsize=8.2, fontweight="bold", pad=6)
-
-    axC = fig.add_subplot(gs[1, 1])
-    for i, r in enumerate(per):
-        m_k = r["metric"]
-        est, lo, hi = float(r["estimate"]), float(r["ci_low"]), float(r["ci_high"])
-        axC.plot([lo, hi], [i, i], color=NAVY, lw=1.8, solid_capstyle="round")
-        axC.plot(est, i, "o", ms=4.5, color=NAVY)
-        axC.text(hi + 0.0025, i, f"{est:+.3f}", va="center", ha="left", fontsize=6.5, color=NAVY)
-        vals.append({"panel": "C_period_401", "metric": m_k, "finite": r["finite"], "est": f"{est:.5f}", "lo95": f"{lo:.5f}", "hi95": f"{hi:.5f}"})
-    axC.axvline(0, color=RUST, ls="--", lw=0.85)
-    axC.set_yticks(range(len(per)), [per_labels[r["metric"]] for r in per], fontsize=6.9)
-    axC.invert_yaxis()
-    axC.set_xlim(-0.025, 0.058)
-    axC.set_xlabel("Late − Early MSA gain (score units)", fontsize=7.4)
-    axC.grid(axis="x", alpha=0.2, lw=0.6)
-    axC.set_title("C   Period interaction (401 pairs)", loc="left", fontsize=8.2, fontweight="bold", pad=6)
-
-    save_figure("USMAIN6_v2", fig, vals)
+    draw.__globals__["save"] = finish
+    draw()
+    return result
 
 
-# =============================================================================
-# FIGURE 6 (USMAIN7_v2): 2x2 Methodological Pitfalls & Diagnostics Matrix
-# =============================================================================
 def build_fig6() -> None:
     vals: list[dict[str, object]] = []
     mo = read_tsv(P_DIR / "metrics_order_cells.tsv")

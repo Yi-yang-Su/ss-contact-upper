@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import zipfile
 
-ROOT = Path('./research')
+ROOT = Path('./external/project/ss_upper_limit')
 OUT = ROOT/'postprocessed_20261026/turn_subtype_recovery/nondeferred_source_followup_20261118_v1'
 def dump(name, data):
     (OUT/name).write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
@@ -19,8 +19,8 @@ dump('u6_initial_interruption.json', dict(state='INTERRUPTED_BEFORE_FIRST_RESPON
      original_script_sha256=sha((ROOT/'scripts/nondeferred_source_followup_20261118.py').read_bytes()),
      no_absence_inference=True))
 urls = [
- 'http./external/workspace',
- 'http./external/workspace',
+ 'https://mdpi-res.com/d_attachment/biomolecules/biomolecules-11-01627/article_deploy/biomolecules-11-01627-s001.zip',
+ 'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8615938/supplementaryFiles',
 ]
 attempts = []
 for i,url in enumerate(urls):

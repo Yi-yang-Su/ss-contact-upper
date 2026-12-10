@@ -64,8 +64,9 @@ def md_table(header: list[str], rows: list[list[str]]) -> str:
     return "\n".join(lines)
 
 
-def write(stem: str, title: str, header: list[str], rows: list[list[str]], note: str, machine: list[dict]) -> None:
-    (OUT / f"{stem}.md").write_text(f"**{title}**\n\n{md_table(header, rows)}\n\n{note}\n", encoding="utf-8")
+def write(stem: str, title: str, header: list[str], rows: list[list[str]], note: str, machine: list[dict],
+          *, layout=md_table) -> None:
+    (OUT / f"{stem}.md").write_text(f"**{title}**\n\n{layout(header, rows)}\n\n{note}\n", encoding="utf-8")
     with (OUT / f"{stem}.tsv").open("w", encoding="utf-8", newline="") as f:
         keys: list[str] = []
         for r in machine:
@@ -160,6 +161,17 @@ def table2() -> None:
 
 
 # ---------------------------------------------------------------------------
+def table3_blocks(header: list[str], rows: list[list[str]]) -> str:
+    """Use full-width one-cell header rows above the five-column data grids."""
+    from itertools import groupby
+
+    blocks = []
+    for name, entries in groupby(rows, key=lambda row: row[0]):
+        blocks.append(md_table([name], []))
+        blocks.append(md_table(header[1:], [row[1:] for row in entries]))
+    return "\n\n".join(blocks)
+
+
 def table3() -> None:
     rows, machine = [], []
     for r in read("U2"):
@@ -200,7 +212,8 @@ def table3() -> None:
             "AF2 model 1, four recycles; equal-weight means with 95% percentile intervals. The <30% stratum has 16 targets and correspondingly wide intervals. "
             "The stratification applies to AF2 only; AlphaFold 3 and Boltz-1 have later training cutoffs and were not stratified.")
     write("Table3_reference_and_homology", "Table 3. Reference choice, natural-reference distance and AF2 homology strata",
-          ["Block", "Row", "Sequence-selected / single", "Oracle / MSA", "Paired n", "Difference"], rows, note, machine)
+          ["Block", "Row", "Sequence-selected / single", "Oracle / MSA", "Paired n", "Difference"], rows, note, machine,
+          layout=table3_blocks)
 
 
 # ---------------------------------------------------------------------------

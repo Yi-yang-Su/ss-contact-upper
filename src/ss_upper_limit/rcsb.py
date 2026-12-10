@@ -7,9 +7,9 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-SEARCH_URL = "http./external/workspace"
-DATA_API_ROOT = "http./external/workspace"
-FILE_ROOT = "http./external/workspace"
+SEARCH_URL = "https://search.rcsb.org/rcsbsearch/v2/query"
+DATA_API_ROOT = "https://data.rcsb.org/rest/v1/core"
+FILE_ROOT = "https://files.rcsb.org/download"
 
 
 def _build_retry_adapter() -> HTTPAdapter:
@@ -30,8 +30,8 @@ class RCSBClient:
         self.timeout_seconds = timeout_seconds
         self.session = requests.Session()
         adapter = _build_retry_adapter()
-        self.session.mount("http./external/workspace", adapter)
-        self.session.mount("htt./external/workspace", adapter)
+        self.session.mount("https://", adapter)
+        self.session.mount("http://", adapter)
 
     def _get_json(self, url: str) -> dict[str, Any]:
         response = self.session.get(url, timeout=self.timeout_seconds)

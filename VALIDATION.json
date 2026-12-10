@@ -33,5 +33,5 @@
   ],
   "gpu_inference_executed": false,
   "full_data_replay_executed": false,
-  "zenodo_deposit": "pending"
+  "zenodo_deposit": "https://doi.org/10.5281/zenodo.24857099"
 }

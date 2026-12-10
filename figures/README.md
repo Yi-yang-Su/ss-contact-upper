@@ -6,4 +6,4 @@ Plotting scripts are historical sources. Restore their original `build/`
 positions in an external research data tree before replay, and install the
 declared analysis requirements. The source provenance records original paths.
 They read supplementary data and frozen experiment outputs not bundled here.
-Rendered PDF/PNG figures will be deposited in Zenodo (DOI pending).
+Supporting archives and compiled supplementary tables are deposited on Zenodo (https://doi.org/10.5281/zenodo.24857099).
