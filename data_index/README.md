@@ -1,20 +1,15 @@
-# Frozen evidence index
+# Evidence and file indexes
 
-`DATA_INDEX_FROZEN.tsv` is a byte-identical copy of the frozen submission index
-(3,269 indexed artifacts; SHA-256 `1fed0d4c645c09c92a2b8c6a94874b7b6b6dd3f7e40dd4be35f479ce52eab529`).
-Fields: `source_key` (stable evidence ID), `project_file` (original relative artifact
-name), `location` (original archive placement), `bytes`, and `sha256` (original artifact hash).
-Blank `source_key` fields present in the frozen index are preserved; use `index_row`
-together with `project_file` and `sha256` to identify such records.
+[Data version 1.0.1](https://doi.org/10.5281/zenodo.25184397) accompanies this release. Use [PATH_GUIDE.md](PATH_GUIDE.md) to interpret labels and hashes.
 
-`ARTIFACT_DOWNLOAD_MANIFEST.tsv` maps every indexed artifact to its public archival
-disposition under the Zenodo open archive
-[https://doi.org/10.5281/zenodo.24857099](https://doi.org/10.5281/zenodo.24857099)
-(`ss_upper_limit_core_data.zip`, `ss_upper_limit_archive_data.zip`, and
-`ss_upper_limit_natural_reference_reproduction.zip`, plus `Supplementary_Tables.xlsx`).
-Artifacts labeled `internal_audit_source_not_redistributed` are internal pre-submission
-verification scripts or intermediate archives not redistributed externally; the 27
-manuscript-cited items are catalogued in `tables/csbj_v2_si/S12_csbj_v2.tsv`.
-Manuscript text, raw MSAs, coordinates and third-party model weights are excluded from GitHub.
-Verify archive checksums before use; `SOURCE_PROVENANCE.tsv` records both original and
-public sanitized hashes for code and tables.
+| File | Scope |
+|---|---|
+| DATA_INDEX_FROZEN.tsv | Original 3,269 rows and SHA-256 values, preserved verbatim |
+| PUBLIC_DATA_INDEX.tsv | Public disposition, source and normalized hashes for the same rows |
+| ARTIFACT_DOWNLOAD_MANIFEST.tsv | ZIP download links and member paths where a file is included |
+| PUBLIC_MEMBER_SHA256.tsv | Actual sizes and hashes for all 32,732 members of the three data ZIPs |
+| SOURCE_PATH_MAP.tsv | Public source labels, aliases, versions and transformations |
+
+Of the frozen index entries, 1,660 map to the core ZIP and 1,405 to the archive ZIP. Another 27 have an inventory entry in Table S12. The remaining 177 are internal sources. Neither of the last two groups has a public download URL. The natural-reference ZIP is covered separately by the member list and its internal manifest.
+
+Use the public fields when checking extracted files. The original fields retain historical file identities. The full path map can be downloaded from this repository even when the web viewer does not render it.

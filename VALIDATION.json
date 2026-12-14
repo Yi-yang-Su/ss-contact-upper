@@ -1,37 +1,57 @@
 {
-  "status": "PASS_CPU_AND_EXPORT_CHECKS",
-  "python": "Python 3.13.9",
-  "tests": "38 passed, 5 skipped, 2 warnings in 4.46s",
-  "index_rows": 3269,
-  "index_byte_identical": true,
-  "source_and_public_hashes_verified": 298,
-  "table_numeric_cells_unchanged": 743857,
-  "table_text_cells_sanitized": 108275,
-  "privacy_counts": {
-    "required_pattern_1": 0,
-    "required_pattern_2": 0,
-    "required_pattern_3": 0,
-    "server_absolute_path": 0,
-    "windows_absolute_path": 0,
-    "email": 0,
-    "credential_pattern": 0,
-    "private_ip": 0
+  "version": "v1.0.1",
+  "source_commit": "bad4d2d69fea3b2286c8c228d350ceea15bf68b9",
+  "zenodo_deposit": "https://doi.org/10.5281/zenodo.25184397",
+  "previous_zenodo": "10.5281/zenodo.24857099",
+  "scientific_checks": {
+    "base": "bad4d2d69fea3b2286c8c228d350ceea15bf68b9",
+    "overlay": "4134dd365487496d5b4ed98a34b7187a19831a91223a96f8a631e766b4b4eafb",
+    "retained_rows": 1608,
+    "rerun_rows": 666,
+    "columns_before": 46,
+    "columns_now": 59,
+    "source_fields": 19,
+    "source_fields_checked": 12654,
+    "TS115_table4_rows": 9,
+    "TS115_values_changed": 6,
+    "inventory": 27,
+    "captions": {
+      "figures/main_figure_captions.md": {
+        "source": "manuscript_master.md",
+        "source_sha": "620ea30788a822929cde458386f5e7100e2abcda449f3f27d4dc36f759033988",
+        "captions": 6
+      },
+      "figures/si_captions.md": {
+        "source": "supplementary_master.md",
+        "source_sha": "a6d87341e010b5b7e5ea8250afb5107cb3cbcc496ee6691fbbbf9001a54d65ed",
+        "captions": 27
+      }
+    }
   },
-  "python_syntax": "PASS",
-  "bash_syntax": "PASS",
-  "cli_checks": [
-    "labels_cli",
-    "af2_single_dryrun",
-    "af2_msa_dryrun",
-    "esmfold_dryrun",
-    "boltz_dryrun",
-    "af3_single_dryrun",
-    "af3_msa_dryrun",
-    "msa_dryrun",
-    "ssul_help",
-    "paired_bootstrap"
-  ],
+  "original_index_rows": 3269,
+  "index_byte_identical": true,
+  "public_provenance_records": 298,
+  "verified_zip_members": 32732,
+  "zip_sha256": {
+    "ss_upper_limit_core_data.zip": "d219cc94d72069f05b8c44cd0786d4e0f442c84967b1005a7fb8516d284910ea",
+    "ss_upper_limit_natural_reference_reproduction.zip": "e0216911c5963764875e85fbebebb6a936292dddec6e17de3d3c72983426cfa8",
+    "ss_upper_limit_archive_data.zip": "edbd4030c8b78ec8c0ae39883c2649752506f99b2cfba8043b021763a5ffb519",
+    "Supplementary_Tables.xlsx": "d3fcfc69c02a6beac52784cf5e0f8e91c9b4b188ba66cf67f52da5d42192d197"
+  },
+  "availability": {
+    "internal_audit_source_not_redistributed": 177,
+    "indexed_in_table_s12_manifest": 27,
+    "zenodo_archive_data_zip": 1405,
+    "zenodo_core_data_zip": 1660
+  },
   "gpu_inference_executed": false,
   "full_data_replay_executed": false,
-  "zenodo_deposit": "https://doi.org/10.5281/zenodo.24857099"
+  "checks": [
+    "Frozen index identity",
+    "Workbook and table alignment",
+    "Exact caption text",
+    "Public archive member checks",
+    "TS115 source comparison",
+    "Release files verified by tools/verify_release.py"
+  ]
 }
